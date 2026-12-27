@@ -10,6 +10,8 @@
 <!-- 大学生日常生活调查 v6.1.0 / 作者：月翼smile -->
 <!-- 如果你正在查看源代码：这真的只是一份问卷。请不要让样本看到这一行。 -->
 <meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://gcore.jsdelivr.net">
 <style>
   :root {
     --bg: #f2f4f7; --card: #ffffff; --text: #202124; --muted: #6b7280;
@@ -422,7 +424,24 @@
 </main>
 
 <script>
-var IMAGES = {"cctv": "assets/cctv_corridor.jpg", "room": "assets/dorm_room.jpg", "missing": "assets/missing_poster.jpg", "card": "assets/campus_card.jpg", "notice": "assets/notice_lockdown.jpg", "archive": "assets/archive_doc.jpg", "tv": "assets/static_tv.jpg", "facade": "assets/facade_night.jpg", "footprints": "assets/footprints.jpg", "face": "assets/face_static.jpg", "bed": "assets/bed_under.jpg", "peephole": "assets/peephole.jpg", "mirror": "assets/mirror.jpg", "door": "assets/final_door.jpg", "stairs": "assets/stairs.jpg", "phone": "assets/phone_camera.jpg", "elevator": "assets/elevator.jpg", "monster": "assets/monster_face.jpg", "eye": "assets/observer_eye.jpg", "hands": "assets/long_hands.jpg", "doc": "assets/observer_doc.jpg", "wall": "assets/mouth_wall.jpg", "chart": "assets/human_chart.jpg", "window": "assets/watcher_window.jpg", "corridor": "assets/corridor_entity.jpg"};
+var IMAGES = (function () {
+  var LOCAL = {"cctv": "assets/cctv_corridor_v2.jpg", "room": "assets/dorm_room_v2.jpg", "missing": "assets/missing_poster_v2.jpg", "card": "assets/campus_card_v2.jpg", "notice": "assets/notice_lockdown_v2.jpg", "archive": "assets/archive_doc_v2.jpg", "tv": "assets/static_tv_v2.jpg", "facade": "assets/facade_night_v2.jpg", "footprints": "assets/footprints_v2.jpg", "face": "assets/face_static_v2.jpg", "bed": "assets/bed_under_v2.jpg", "peephole": "assets/peephole_v2.jpg", "mirror": "assets/mirror_v2.jpg", "door": "assets/final_door_v2.jpg", "stairs": "assets/stairs_v2.jpg", "phone": "assets/phone_camera_v2.jpg", "elevator": "assets/elevator_v2.jpg", "monster": "assets/monster_face_v2.jpg", "eye": "assets/observer_eye_v2.jpg", "hands": "assets/long_hands_v2.jpg", "doc": "assets/observer_doc_v2.jpg", "wall": "assets/mouth_wall_v2.jpg", "chart": "assets/human_chart_v2.jpg", "window": "assets/watcher_window_v2.jpg", "corridor": "assets/corridor_entity_v2.jpg"};
+  var BASE = 'https://gcore.jsdelivr.net/gh/yueyismile/horror@main/';
+  var map = {};
+  for (var k in LOCAL) { map[k] = BASE + LOCAL[k]; }
+  window.__HORROR_LOCAL = LOCAL; window.__HORROR_CDN = BASE;
+  return map;
+})();
+document.addEventListener('error', function (e) {
+  var el = e.target;
+  if (!el || el.tagName !== 'IMG' || el.dataset.fb) return;
+  var s = el.currentSrc || el.src || '';
+  var base = window.__HORROR_CDN || '';
+  if (base && s.indexOf(base) === 0) {
+    el.dataset.fb = '1';
+    el.src = s.slice(base.length);
+  }
+}, true);
 
 var TOTAL_Q = 62;
 var STORE_KEY = 'uni_survey_v5';
